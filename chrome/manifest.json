@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Showdown Format Selector",
-  "version": "1.0",
-  "description": "Automatically selects your last played format when you load Pokemon Showdown",
+  "version": "1.1.0",
+  "description": "Restores your last played Pokemon Showdown format and team.",
+  "minimum_chrome_version": "111",
   "icons": {
 	"16": "images/icon-16.png",
 	"32": "images/icon-32.png",
@@ -12,6 +13,8 @@
   "content_scripts": [
     {
       "js": ["scripts/content.js"],
+      "run_at": "document_idle",
+      "world": "MAIN",
       "matches": [
         "https://play.pokemonshowdown.com/*"
       ]

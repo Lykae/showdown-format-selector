@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Showdown Format Selector",
+  "version": "1.1.0",
+  "description": "Restores your last played Pokemon Showdown format and team.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "showdown-format-selector@lykae",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  },
+  "icons": {
+    "16": "images/icon-16.png",
+    "32": "images/icon-32.png",
+    "48": "images/icon-48.png",
+    "128": "images/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "js": ["scripts/content.js"],
+      "matches": ["https://play.pokemonshowdown.com/*"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ]
+}
